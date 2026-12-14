@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="relative z-50 mx-auto flex max-w-[1440px] flex-col gap-3 bg-white px-4 py-3 sm:px-6 lg:h-[76px] lg:flex-row lg:items-center lg:gap-3 lg:px-10 lg:py-0">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex w-full min-w-0 items-center gap-2 lg:w-auto">
           <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Маркет">
             <span className="relative h-8 w-[52px] sm:h-9 sm:w-[58px]" aria-hidden="true">
               <span className="absolute top-0 left-0 grid h-8 w-8 place-items-center rounded-full bg-[#fc3f1d] text-base font-extrabold text-white sm:h-9 sm:w-9 sm:text-[18px]">
@@ -36,7 +36,7 @@ export function Header() {
           </button>
         </div>
 
-        <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-2xl border-[3px] border-yellow bg-white px-3 sm:h-12 lg:max-w-[520px]">
+        <label className="flex h-11 w-full min-w-0 items-center gap-2 rounded-2xl border-[3px] border-yellow bg-white px-3 sm:h-12 lg:max-w-[520px] lg:flex-1">
           <SearchIcon className="h-5 w-5 shrink-0 text-foreground" />
           <input
             value={query}

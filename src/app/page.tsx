@@ -8,7 +8,7 @@ import { MarketProvider } from "@/components/market-state";
 export default function Home() {
   return (
     <MarketProvider>
-      <div id="top">
+      <div id="top" className="w-full min-w-0">
         <Header />
         <DepartmentBar />
         <main>

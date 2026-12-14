@@ -15,7 +15,7 @@ export function HeaderActions() {
   const { favoriteIds } = useMarket();
 
   return (
-    <nav aria-label="Главное меню" className="flex max-w-full items-center overflow-x-auto lg:ml-auto">
+    <nav aria-label="Главное меню" className="flex w-full min-w-0 items-center overflow-x-auto lg:ml-auto lg:w-auto">
       {actions.map((action) => {
         const Icon = action.icon;
         const count = action.label === "Избранное" ? favoriteIds.length : 0;
@@ -23,6 +23,7 @@ export function HeaderActions() {
           <button
             key={action.label}
             type="button"
+            aria-label={count > 0 ? `${action.label}: ${count}` : action.label}
             className="relative flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-0.5 text-muted lg:h-12 lg:w-[72px]"
           >
             <Icon className="h-6 w-6" />

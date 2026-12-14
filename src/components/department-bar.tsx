@@ -9,8 +9,8 @@ export function DepartmentBar() {
   const [active, setActive] = useState(0);
 
   return (
-    <nav aria-label="Отделы" className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-1 overflow-x-auto px-4 py-3 sm:px-6 lg:px-10">
+    <nav aria-label="Отделы" className="w-full min-w-0 border-b border-line bg-white">
+      <div className="mx-auto flex w-full min-w-0 max-w-[1440px] items-center gap-1 overflow-x-auto px-4 py-3 sm:px-6 lg:px-10">
         {sections.map((width, index) => (
           <button
             key={width}
