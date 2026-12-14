@@ -1,5 +1,6 @@
 "use client";
 
+import { HeartIcon } from "@/components/icons";
 import { useMarket } from "@/components/market-state";
 import { formatPrice, products, type Product, type ProductKind } from "@/data/home";
 import { useState } from "react";
@@ -29,7 +30,9 @@ export function ProductGrid() {
 }
 
 function ProductCard({ product }: { product: Product }) {
+  const { favoriteIds, toggleFavorite } = useMarket();
   const [frame, setFrame] = useState(0);
+  const saved = favoriteIds.includes(product.id);
 
   return (
     <article className="min-w-0">
@@ -37,18 +40,12 @@ function ProductCard({ product }: { product: Product }) {
         <ProductArt kind={product.kind} hue={product.hues[frame]} />
         <button
           type="button"
-          aria-label="Добавить в избранное"
-          className="absolute top-2.5 right-2.5 grid h-8 w-8 place-items-center rounded-full bg-white text-foreground shadow-sm"
+          aria-label={saved ? "Убрать из избранного" : "Добавить в избранное"}
+          aria-pressed={saved}
+          onClick={() => toggleFavorite(product.id)}
+          className={`absolute top-2.5 right-2.5 grid h-8 w-8 place-items-center rounded-full bg-white shadow-sm ${saved ? "text-sale" : "text-foreground"}`}
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-            <path
-              d="M12 19.2 5.2 12.6a3.8 3.8 0 0 1 5.4-5.4L12 8.5l1.4-1.3a3.8 3.8 0 0 1 5.4 5.4Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <HeartIcon className="h-5 w-5" filled={saved} />
         </button>
         <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
           {product.hues.map((hue, index) => (

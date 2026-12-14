@@ -1,4 +1,7 @@
+"use client";
+
 import { CartIcon, HeartIcon, OrdersIcon, PrizeIcon, SparkIcon } from "@/components/icons";
+import { useMarket } from "@/components/market-state";
 
 const actions = [
   { label: "Колесо призов", icon: PrizeIcon },
@@ -9,17 +12,25 @@ const actions = [
 ] as const;
 
 export function HeaderActions() {
+  const { favoriteIds } = useMarket();
+
   return (
     <nav aria-label="Главное меню" className="ml-auto flex items-center">
       {actions.map((action) => {
         const Icon = action.icon;
+        const count = action.label === "Избранное" ? favoriteIds.length : 0;
         return (
           <button
             key={action.label}
             type="button"
-            className="flex h-12 w-11 flex-col items-center justify-center gap-0.5 text-muted lg:w-[76px]"
+            className="relative flex h-12 w-11 flex-col items-center justify-center gap-0.5 text-muted lg:w-[76px]"
           >
             <Icon className="h-6 w-6" />
+            {count > 0 ? (
+              <span className="absolute top-0 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-sale px-1 text-[10px] leading-none font-medium text-white lg:right-3">
+                {count}
+              </span>
+            ) : null}
             <span className="hidden max-w-[76px] truncate text-center text-[12px] leading-none lg:block">
               {action.label}
             </span>
