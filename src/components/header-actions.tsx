@@ -15,7 +15,7 @@ export function HeaderActions() {
   const { favoriteIds } = useMarket();
 
   return (
-    <nav aria-label="Главное меню" className="ml-auto flex items-center">
+    <nav aria-label="Главное меню" className="flex max-w-full items-center overflow-x-auto lg:ml-auto">
       {actions.map((action) => {
         const Icon = action.icon;
         const count = action.label === "Избранное" ? favoriteIds.length : 0;
@@ -23,7 +23,7 @@ export function HeaderActions() {
           <button
             key={action.label}
             type="button"
-            className="relative flex h-12 w-11 flex-col items-center justify-center gap-0.5 text-muted lg:w-[76px]"
+            className="relative flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-0.5 text-muted lg:h-12 lg:w-[72px]"
           >
             <Icon className="h-6 w-6" />
             {count > 0 ? (
@@ -37,7 +37,7 @@ export function HeaderActions() {
           </button>
         );
       })}
-      <button type="button" className="ml-1 flex h-11 items-center rounded-[7px] bg-login px-3 text-base text-foreground lg:px-4">
+      <button type="button" className="ml-1 flex h-10 shrink-0 items-center rounded-[7px] bg-login px-3 text-sm text-foreground sm:h-11 sm:text-base lg:px-4">
         Войти
       </button>
     </nav>

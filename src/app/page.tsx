@@ -1,4 +1,5 @@
 import { DepartmentBar } from "@/components/department-bar";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { ProductGrid } from "@/components/product-grid";
@@ -14,6 +15,7 @@ export default function Home() {
           <HeroCarousel />
           <ProductGrid />
         </main>
+        <Footer />
       </div>
     </MarketProvider>
   );
