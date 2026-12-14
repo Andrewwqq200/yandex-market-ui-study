@@ -1,15 +1,16 @@
 "use client";
 
+import { CatalogMenu } from "@/components/catalog-menu";
 import { CloseIcon, MenuIcon, SearchIcon } from "@/components/icons";
 import { HeaderActions } from "@/components/header-actions";
 import { useMarket } from "@/components/market-state";
 
 export function Header() {
-  const { query, setQuery } = useMarket();
+  const { query, setQuery, catalogOpen, setCatalogOpen } = useMarket();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-3 px-4 py-3 sm:px-10 lg:h-[76px] lg:flex-nowrap lg:py-0">
+      <div className="relative z-50 mx-auto flex max-w-[1440px] flex-wrap items-center gap-3 bg-white px-4 py-3 sm:px-10 lg:h-[76px] lg:flex-nowrap lg:py-0">
         <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Маркет">
           <span className="relative h-9 w-[58px]" aria-hidden="true">
             <span className="absolute top-0 left-0 grid h-9 w-9 place-items-center rounded-full bg-[#fc3f1d] text-[18px] font-extrabold text-white">
@@ -26,7 +27,9 @@ export function Header() {
           type="button"
           className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-yellow px-3 text-[15px] font-medium sm:px-4"
           aria-haspopup="dialog"
-          aria-expanded={false}
+          aria-expanded={catalogOpen}
+          aria-controls="catalog-menu"
+          onClick={() => setCatalogOpen(!catalogOpen)}
         >
           <MenuIcon className="h-5 w-5" />
           <span className="hidden sm:inline">Каталог</span>
@@ -50,6 +53,7 @@ export function Header() {
 
         <HeaderActions />
       </div>
+      <CatalogMenu />
     </header>
   );
 }
