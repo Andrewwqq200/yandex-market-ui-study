@@ -15,6 +15,7 @@ export type Banner = {
   title: string;
   text: string;
   cta: string;
+  query: string;
   background: string;
   foreground: string;
 };
@@ -191,6 +192,7 @@ export const banners: Banner[] = [
     title: "Курьер приедет, когда удобно",
     text: "Выберите час, и заказ дождётся у двери.",
     cta: "Смотреть доставку",
+    query: "Дом",
     background: "linear-gradient(135deg, #1c1b1a 0%, #3a342c 55%, #6b5a45 100%)",
     foreground: "#ffffff",
   },
@@ -200,6 +202,7 @@ export const banners: Banner[] = [
     title: "Свет, текстиль и хранение",
     text: "Собрали спокойные вещи для комнаты.",
     cta: "Открыть подборку",
+    query: "Мебель",
     background: "linear-gradient(160deg, #f3c7b0 0%, #f7e2d4 45%, #fff6ef 100%)",
     foreground: "#191817",
   },
@@ -209,6 +212,7 @@ export const banners: Banner[] = [
     title: "Короткие цены на технику",
     text: "Наушники, грили и мелкие гаджеты.",
     cta: "К технике",
+    query: "Электроника",
     background: "linear-gradient(145deg, #ffdd00 0%, #ffe978 40%, #fff4b0 100%)",
     foreground: "#191817",
   },
@@ -218,6 +222,7 @@ export const banners: Banner[] = [
     title: "Красота без лишнего",
     text: "Базовый уход за волосами и кожей.",
     cta: "Смотреть уход",
+    query: "Красота",
     background: "linear-gradient(150deg, #d9efe4 0%, #f4fbf7 50%, #ffffff 100%)",
     foreground: "#191817",
   },
